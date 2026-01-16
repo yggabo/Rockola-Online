@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rockola Online</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Roboto+Condensed:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="jukebox">
+        <!-- arco superior -->
+        <div class="top-arch">
+            <div class="arch-seg left-seg"></div>
+            <div class="arch-seg center-seg">
+                <div class="brand-logo">Rockola</div>
+            </div>
+            <div class="arch-seg right-seg"></div>
+        </div>
+
+        <div class="main-structure">
+            <!-- tubo lateral izquierdo -->
+            <div class="side-tube left-tube">
+                <div class="tube-glass"></div>
+                <div class="tube-chrome-ring top"></div>
+                <div class="tube-chrome-ring mid"></div>
+                <div class="tube-chrome-ring bot"></div>
+            </div>
+
+            <!-- centro -->
+            <div class="center-panel">
+
+                <!-- area de titulos de canciones -->
+                <div class="song-window">
+                    <div id="rockola-jamendo">
+
+                        <h2>🎵 Rockola por Género</h2>
+
+                        <div class="generos">
+                            <button onclick="cargarGenero('rock')">Rock</button>
+                            <button onclick="cargarGenero('pop')">Pop</button>
+                            <button onclick="cargarGenero('metal')">Metal</button>
+                            <button onclick="cargarGenero('electronic')">Electrónica</button>
+                        </div>
+
+                        <div id="estado">Selecciona un género</div>
+
+                        <ul id="playlist"></ul>
+
+                        <audio id="player" controls></audio>
+
+                    </div>
+                </div>
+                <!-- panel de seleccion -->
+                <div class="selection-area">
+                    <div class="display-screen">--</div>
+                    <div class="small-buttons">
+                        <button>A</button><button>B</button>
+                        <button>1</button><button>2</button>
+                    </div>
+                    <button class="play-trigger">PLAY</button>
+                </div>
+
+                <!-- parrilla inferior (speaker) -->
+                <div class="speaker-grille-area">
+                    <div class="u-glow-light"></div> <!-- U -->
+                    <div class="mesh-pattern"></div>
+                    <div class="center-medallion">
+                        <div class="red-gem"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- tubo lateral derecho -->
+            <div class="side-tube right-tube">
+                <div class="tube-glass"></div>
+                <div class="tube-chrome-ring top"></div>
+                <div class="tube-chrome-ring mid"></div>
+                <div class="tube-chrome-ring bot"></div>
+            </div>
+        </div>
+
+        <!-- base -->
+        <div class="base-stand"></div>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>

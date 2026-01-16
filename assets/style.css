@@ -1,0 +1,429 @@
+:root {
+    /* Paleta extraída de la imagen */
+    --tube-pink: #ff0055;
+    --tube-orange: #ffaa00;
+    --arch-blue: #00ccff;
+    --arch-red: #ff0000;
+    --arch-green: #00ff66;
+    --glow-yellow: #ffdd00;
+    --chrome: #e0e0e0;
+    --chrome-dark: #444;
+    --body-black: #111;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    overflow: hidden;
+    background: #111;
+}
+
+.jukebox {
+    width: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Arco Superior --- */
+.top-arch {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -5px;
+    /* Unir con el cuerpo */
+}
+
+.arch-seg {
+    height: 100%;
+    position: relative;
+    border: 4px solid #333;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.left-seg {
+    flex: 1;
+    background: var(--arch-blue);
+    border-radius: 100px 10px 0 0;
+    box-shadow: none;
+}
+
+.center-seg {
+    flex: 2;
+    background: var(--arch-red);
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid var(--chrome);
+}
+
+.right-seg {
+    flex: 1;
+    background: var(--arch-green);
+    border-radius: 10px 100px 0px 0px;
+    box-shadow: none;
+}
+
+.brand-logo {
+    font-family: 'Lobster', cursive;
+    color: #fff;
+    font-size: 1.8rem;
+    transform: rotate(-5deg);
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* --- Cuerpo Principal --- */
+.main-structure {
+    width: 100%;
+    display: flex;
+    background: var(--body-black);
+    border: 5px solid #222;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: none;
+}
+
+/* --- Tubos Laterales --- */
+.side-tube {
+    width: 60px;
+    background-color: #333;
+    position: relative;
+    border: 2px solid #000;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.tube-glass {
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+    box-shadow: none;
+}
+
+/* Izquierda: Rosa/Magenta */
+.left-tube .tube-glass {
+    background: var(--tube-pink);
+    box-shadow: none;
+    /* animation: pulseColorPink 4s infinite alternate; */
+}
+
+/* Derecha: Naranja */
+.right-tube .tube-glass {
+    background: var(--tube-orange);
+    box-shadow: none;
+    /* animation: pulseColorOrange 4s infinite alternate; */
+}
+
+/* Anillos cromados en los tubos */
+.tube-chrome-ring {
+    position: absolute;
+    width: 110%;
+    height: 15px;
+    left: -5%;
+    background: #ccc;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #000;
+    z-index: 5;
+    box-shadow: none;
+}
+
+.tube-chrome-ring.top {
+    top: 30px;
+}
+
+.tube-chrome-ring.mid {
+    top: 180px;
+}
+
+.tube-chrome-ring.bot {
+    bottom: 20px;
+}
+
+
+/* --- Panel Central --- */
+.center-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: #1a1a1a;
+    border-left: 5px solid #000;
+    border-right: 5px solid #000;
+}
+
+/* Ventana de Canciones */
+.song-window {
+    background: #000;
+    border: 4px solid var(--chrome-dark);
+    height: 200px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+    padding: 5px;
+    box-shadow: none;
+}
+
+#rockola-jamendo {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    color: #eee;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+#rockola-jamendo h2 {
+    font-family: 'Lobster', cursive;
+    color: var(--tube-pink);
+    text-align: center;
+    margin: 0 0 10px 0;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.generos {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.generos button {
+    background: #222;
+    color: var(--glow-yellow);
+    border: 1px solid var(--chrome-dark);
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 0 #000;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: bold;
+}
+
+.generos button:hover {
+    background: var(--chrome-dark);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #000;
+    border-color: var(--glow-yellow);
+}
+
+.generos button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+#estado {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--arch-blue);
+    margin-bottom: 8px;
+    height: 1.2em;
+}
+
+#playlist {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background: #0d0d0d;
+}
+
+#playlist li {
+    padding: 8px;
+    border-bottom: 1px solid #222;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #bbb;
+}
+
+#playlist li:last-child {
+    border-bottom: none;
+}
+
+#playlist li:hover {
+    background: #1f1f1f;
+    color: var(--glow-yellow);
+}
+
+#player {
+    width: 100%;
+    height: 30px;
+    outline: none;
+    filter: invert(0.9) hue-rotate(180deg);
+    border-radius: 15px;
+    opacity: 0.8;
+}
+
+#player:hover {
+    opacity: 1;
+}
+
+/* Área de Selección */
+.selection-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    padding: 10px;
+    border: 2px solid #555;
+    margin-bottom: 10px;
+    background: #222;
+}
+
+.display-screen {
+    background: #000;
+    color: var(--glow-yellow);
+    font-family: monospace;
+    font-size: 1.5rem;
+    padding: 5px 15px;
+    border: 2px solid #555;
+    box-shadow: none;
+}
+
+.small-buttons button {
+    width: 25px;
+    height: 25px;
+    background: var(--glow-yellow);
+    border: 1px solid #bba000;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.play-trigger {
+    background: #cc0000;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* --- Parrilla y "U" Luminosa --- */
+.speaker-grille-area {
+    flex: 1;
+    position: relative;
+    background: #111;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+}
+
+/* Patrón de malla de diamante */
+.mesh-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    opacity: 1;
+    z-index: 1;
+}
+
+/* La forma de "U" Amarilla */
+.u-glow-light {
+    width: 80%;
+    height: 120px;
+    border-radius: 0 0 100px 100px;
+    border: 15px solid var(--glow-yellow);
+    border-top: none;
+    box-shadow:
+        0 0 0 var(--glow-yellow),
+        inset 0 0 0 var(--glow-yellow);
+    z-index: 2;
+    position: relative;
+    background: transparent;
+}
+
+.center-medallion {
+    position: absolute;
+    bottom: 20px;
+    width: 60px;
+    height: 60px;
+    background: #ccc;
+    border-radius: 50%;
+    border: 4px solid #444;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: none;
+}
+
+.red-gem {
+    width: 40px;
+    height: 40px;
+    background: #ff0000;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+/* Base */
+.base-stand {
+    width: 100%;
+    height: 40px;
+    background: #333;
+    border-top: 2px solid #777;
+    margin-top: -5px;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Animaciones */
+@keyframes pulseColorPink {
+    from {
+        box-shadow: 0 0 20px var(--tube-pink);
+        filter: brightness(1);
+    }
+
+    to {
+        box-shadow: 0 0 40px var(--tube-pink);
+        filter: brightness(1.2);
+    }
+}
+
+@keyframes pulseColorOrange {
+    from {
+        box-shadow: 0 0 20px var(--tube-orange);
+        filter: brightness(1);
+    }
+
+    to {
+        box-shadow: 0 0 40px var(--tube-orange);
+        filter: brightness(1.2);
+    }
+}
+
+@media (max-width: 500px) {
+    .jukebox {
+        width: 95%;
+    }
+
+    .side-tube {
+        width: 40px;
+    }
+}
